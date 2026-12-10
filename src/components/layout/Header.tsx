@@ -71,9 +71,14 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 w-full bg-ivory/95 backdrop-blur-md">
       {/* Announcement Bar */}
-      <div className="bg-charcoal px-4 py-2 text-center text-[10px] tracking-[0.22em] text-ivory uppercase sm:text-[11px]">
-        Complimentary White-Glove Delivery on Orders Over $3,500 &nbsp;·&nbsp;
-        Objects for Considered Living
+      <div className="bg-charcoal px-3 py-2 text-center text-[10px] tracking-[0.18em] text-ivory uppercase sm:px-4 sm:text-[11px] sm:tracking-[0.22em]">
+        <span className="sm:hidden">
+          Complimentary White-Glove Delivery Over $3,500
+        </span>
+        <span className="hidden sm:inline">
+          Complimentary White-Glove Delivery on Orders Over $3,500 &nbsp;·&nbsp;
+          Objects for Considered Living
+        </span>
       </div>
 
       {/* Main Navigation Bar */}
@@ -303,36 +308,54 @@ export function Header() {
             className="fixed inset-0 bg-charcoal/40 backdrop-blur-xs"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <div className="relative z-10 flex h-full w-full max-w-xs flex-col justify-between bg-ivory p-6 shadow-2xl">
+          <div className="animate-slide-in-left relative z-10 flex h-full w-full max-w-xs flex-col justify-between overflow-y-auto bg-ivory p-6 shadow-2xl">
             <div>
               <div className="flex items-center justify-between border-b border-stone pb-4">
-                <span className="font-serif text-lg tracking-[0.22em] text-charcoal uppercase">
-                  Atelier Noir
-                </span>
+                <div className="flex items-center gap-2.5">
+                  <span className="flex h-7 w-7 items-center justify-center border border-charcoal/40 font-serif text-xs tracking-widest text-charcoal">
+                    AN
+                  </span>
+                  <span className="font-serif text-lg tracking-[0.22em] text-charcoal uppercase">
+                    Atelier Noir
+                  </span>
+                </div>
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="p-1.5 text-charcoal hover:text-walnut"
+                  className="p-2 text-charcoal hover:text-walnut"
                   aria-label="Close navigation menu"
                 >
                   <X className="h-5 w-5" strokeWidth={1.5} />
                 </button>
               </div>
 
-              <nav className="mt-6 flex flex-col gap-3" aria-label="Mobile">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setSearchOpen(true);
+                }}
+                className="mt-5 flex w-full items-center gap-2.5 border border-stone bg-white/60 px-3.5 py-2.5 text-left text-xs tracking-[0.14em] text-charcoal/70 uppercase"
+              >
+                <Search className="h-4 w-4 text-charcoal/60" strokeWidth={1.5} />
+                <span>Search objects...</span>
+              </button>
+
+              <nav className="mt-5 flex flex-col divide-y divide-stone/60" aria-label="Mobile">
                 {NAV_LINKS.map((link) => {
                   const isActive = pathname === link.href;
                   return (
                     <Link
                       key={link.href}
                       href={link.href}
-                      className={`py-1.5 text-sm tracking-[0.16em] uppercase transition-colors ${
+                      className={`flex min-h-[44px] items-center justify-between text-sm tracking-[0.16em] uppercase transition-colors ${
                         isActive
                           ? "font-medium text-walnut"
                           : "text-charcoal/85 hover:text-charcoal"
                       }`}
                     >
-                      {link.label}
+                      <span>{link.label}</span>
+                      <ArrowRight className="h-3.5 w-3.5 text-charcoal/35" />
                     </Link>
                   );
                 })}

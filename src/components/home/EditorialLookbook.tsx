@@ -59,43 +59,72 @@ export function EditorialLookbook() {
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Interactive Room Photograph */}
-          <div className="relative aspect-[16/10] w-full overflow-hidden bg-stone-light lg:col-span-8">
-            <SafeImage
-              src="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=1800&q=85"
-              alt="Mercer Street Residence living room lookbook"
-              className="h-full w-full object-cover"
-            />
-            <div className="absolute inset-0 bg-charcoal/10" />
+          <div className="lg:col-span-8">
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-stone-light sm:aspect-[16/10]">
+              <SafeImage
+                src="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=1800&q=85"
+                alt="Mercer Street Residence living room lookbook"
+                className="h-full w-full object-cover"
+              />
+              <div className="absolute inset-0 bg-charcoal/10" />
 
-            {HOTSPOTS.map((spot) => {
-              const isActive = spot.id === activeId;
-              return (
-                <button
-                  key={spot.id}
-                  type="button"
-                  onClick={() => setActiveId(spot.id)}
-                  style={{ left: spot.x, top: spot.y }}
-                  aria-label={`Inspect object ${spot.num}`}
-                  aria-pressed={isActive}
-                  className="group absolute -translate-x-1/2 -translate-y-1/2 focus:outline-none"
-                >
-                  <span
-                    className={`animate-pulse-ring absolute inset-0 rounded-full ${
-                      isActive ? "bg-ivory" : "bg-bronze"
-                    }`}
-                  />
-                  <span
-                    className={`relative flex h-9 w-9 items-center justify-center rounded-full border text-[11px] font-medium tracking-wider transition-all duration-300 ${
+              {HOTSPOTS.map((spot) => {
+                const isActive = spot.id === activeId;
+                return (
+                  <button
+                    key={spot.id}
+                    type="button"
+                    onClick={() => setActiveId(spot.id)}
+                    style={{ left: spot.x, top: spot.y }}
+                    aria-label={`Inspect object ${spot.num}`}
+                    aria-pressed={isActive}
+                    className="group absolute -translate-x-1/2 -translate-y-1/2 focus:outline-none"
+                  >
+                    <span
+                      className={`animate-pulse-ring absolute inset-0 rounded-full ${
+                        isActive ? "bg-ivory" : "bg-bronze"
+                      }`}
+                    />
+                    <span
+                      className={`relative flex h-9 w-9 items-center justify-center rounded-full border text-[11px] font-medium tracking-wider transition-all duration-300 ${
+                        isActive
+                          ? "scale-110 border-ivory bg-charcoal text-ivory shadow-xl"
+                          : "border-charcoal/30 bg-ivory/95 text-charcoal hover:scale-105 hover:bg-walnut hover:text-ivory"
+                      }`}
+                    >
+                      {spot.num}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Mobile-Friendly Thumb Selector Strip */}
+            <div className="mt-3 grid grid-cols-3 gap-2 lg:hidden">
+              {HOTSPOTS.map((spot) => {
+                const p = PRODUCTS.find((item) => item.id === spot.id);
+                const isActive = spot.id === activeId;
+                return (
+                  <button
+                    key={spot.id}
+                    type="button"
+                    onClick={() => setActiveId(spot.id)}
+                    className={`border px-2.5 py-2 text-left transition-colors ${
                       isActive
-                        ? "scale-110 border-ivory bg-charcoal text-ivory shadow-xl"
-                        : "border-charcoal/30 bg-ivory/95 text-charcoal hover:scale-105 hover:bg-walnut hover:text-ivory"
+                        ? "border-charcoal bg-charcoal text-ivory"
+                        : "border-stone bg-white/60 text-charcoal"
                     }`}
                   >
-                    {spot.num}
-                  </span>
-                </button>
-              );
-            })}
+                    <span className="block text-[9px] tracking-[0.18em] opacity-70 uppercase">
+                      {spot.num}
+                    </span>
+                    <span className="block truncate font-serif text-sm">
+                      {p?.name.split(" ")[0]}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           {/* Active Object Editorial Card */}

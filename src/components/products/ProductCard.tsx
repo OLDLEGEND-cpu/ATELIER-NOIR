@@ -72,12 +72,12 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
           />
         </button>
 
-        {/* Quick View + Add to Bag Bar */}
-        <div className="pointer-events-none absolute inset-x-3 bottom-3 z-10 flex translate-y-2 gap-2 opacity-0 transition-all duration-300 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 focus-within:pointer-events-auto focus-within:translate-y-0 focus-within:opacity-100">
+        {/* Quick View + Add to Bag Bar — visible on touch, hover-revealed on desktop */}
+        <div className="absolute inset-x-2.5 bottom-2.5 z-10 flex gap-2 transition-all duration-300 sm:inset-x-3 sm:bottom-3 lg:pointer-events-none lg:translate-y-2 lg:opacity-0 lg:group-hover:pointer-events-auto lg:group-hover:translate-y-0 lg:group-hover:opacity-100 lg:focus-within:pointer-events-auto lg:focus-within:translate-y-0 lg:focus-within:opacity-100">
           <button
             type="button"
             onClick={() => addToCart(product, selectedFinish, 1)}
-            className="flex flex-1 items-center justify-center gap-1.5 bg-charcoal/95 px-3 py-2.5 text-[10px] tracking-[0.18em] text-ivory uppercase backdrop-blur-xs transition-colors hover:bg-walnut focus:outline-none focus-visible:ring-2 focus-visible:ring-ivory"
+            className="flex min-h-[40px] flex-1 items-center justify-center gap-1.5 bg-charcoal/95 px-3 py-2 text-[10px] tracking-[0.18em] text-ivory uppercase backdrop-blur-xs transition-colors hover:bg-walnut focus:outline-none focus-visible:ring-2 focus-visible:ring-ivory"
           >
             <ShoppingBag className="h-3.5 w-3.5" strokeWidth={1.5} />
             <span>Add to Bag</span>
@@ -86,7 +86,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
             type="button"
             onClick={() => openQuickView(product)}
             aria-label={`Quick view ${product.name}`}
-            className="flex items-center justify-center bg-ivory/95 px-3 py-2.5 text-charcoal backdrop-blur-xs transition-colors hover:bg-charcoal hover:text-ivory focus:outline-none focus-visible:ring-2 focus-visible:ring-walnut"
+            className="flex min-h-[40px] items-center justify-center bg-ivory/95 px-3 py-2 text-charcoal backdrop-blur-xs transition-colors hover:bg-charcoal hover:text-ivory focus:outline-none focus-visible:ring-2 focus-visible:ring-walnut"
           >
             <Eye className="h-3.5 w-3.5" strokeWidth={1.5} />
           </button>

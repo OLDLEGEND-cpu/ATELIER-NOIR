@@ -1,16 +1,15 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { PRODUCTS } from "@/data/products";
 import { COLLECTIONS } from "@/data/collections";
 import { ARTICLES } from "@/data/articles";
 import { TESTIMONIALS } from "@/data/testimonials";
-import { ProductCard } from "@/components/products/ProductCard";
 import { SafeImage } from "@/components/ui/SafeImage";
 import { NewsletterSection } from "@/components/forms/NewsletterSection";
 import { Reveal } from "@/components/ui/Reveal";
 import { EditorialHero } from "@/components/home/EditorialHero";
 import { EditorialLookbook } from "@/components/home/EditorialLookbook";
+import { FeaturedShowcase } from "@/components/home/FeaturedShowcase";
 import { MaterialAtelierSection } from "@/components/home/MaterialAtelierSection";
 
 const ROOM_SHOWCASE = [
@@ -54,7 +53,6 @@ const CRAFT_MARQUEE = [
 ];
 
 export default function HomePage() {
-  const featuredProducts = PRODUCTS.filter((p) => p.featured).slice(0, 8);
   const previewArticles = ARTICLES.slice(0, 3);
 
   return (
@@ -110,38 +108,10 @@ export default function HomePage() {
         <EditorialLookbook />
       </Reveal>
 
-      {/* 4. Featured Products */}
-      <section className="py-20 lg:py-28">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-          <Reveal>
-            <div className="flex flex-col items-start justify-between gap-4 border-b border-stone pb-6 sm:flex-row sm:items-end">
-              <div>
-                <p className="text-[11px] tracking-[0.22em] text-walnut uppercase">
-                  Curated Selection
-                </p>
-                <h2 className="mt-2 font-serif text-3xl text-charcoal sm:text-4xl">
-                  Signature Objects
-                </h2>
-              </div>
-              <Link
-                href="/shop"
-                className="inline-flex items-center gap-2 text-xs tracking-[0.18em] text-charcoal uppercase transition-colors hover:text-walnut"
-              >
-                <span>View All 24 Pieces</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
-          </Reveal>
-
-          <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-            {featuredProducts.map((product, index) => (
-              <Reveal key={product.id} delayMs={(index % 4) * 75}>
-                <ProductCard product={product} priority={index < 4} />
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* 4. Featured Products with Live Room Tabs */}
+      <Reveal>
+        <FeaturedShowcase />
+      </Reveal>
 
       {/* 5. Interactive Material & Patina Archive */}
       <Reveal>

@@ -330,6 +330,25 @@ export function ProductDetailClient({
           </div>
         </section>
       )}
+      {/* Sticky Mobile Add-to-Bag Bar */}
+      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-4 border-t border-stone bg-ivory/95 px-4 py-3 backdrop-blur-md lg:hidden">
+        <div className="min-w-0">
+          <p className="truncate font-serif text-base text-charcoal">
+            {product.name}
+          </p>
+          <p className="text-xs font-medium text-walnut">
+            {formatPrice(product.price)} &middot; {selectedFinish}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={handleAddToCart}
+          className="inline-flex shrink-0 items-center gap-2 bg-charcoal px-5 py-3 text-[11px] tracking-[0.18em] text-ivory uppercase transition-colors hover:bg-walnut"
+        >
+          <ShoppingBag className="h-3.5 w-3.5" strokeWidth={1.5} />
+          <span>{justAdded ? "Added" : "Add to Bag"}</span>
+        </button>
+      </div>
     </div>
   );
 }
