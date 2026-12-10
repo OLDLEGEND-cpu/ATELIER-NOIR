@@ -94,13 +94,13 @@ export function Header() {
           {/* Brand Wordmark */}
           <Link
             href="/"
-            className="group flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-walnut"
+            className="group flex shrink-0 items-center gap-2.5 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-walnut"
             aria-label="ATELIER NOIR Home"
           >
-            <span className="flex h-7 w-7 items-center justify-center border border-charcoal/40 font-serif text-xs tracking-widest text-charcoal transition-colors group-hover:border-walnut group-hover:text-walnut">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center border border-charcoal/40 font-serif text-xs tracking-widest text-charcoal transition-colors group-hover:border-walnut group-hover:text-walnut">
               AN
             </span>
-            <span className="font-serif text-lg tracking-[0.22em] text-charcoal uppercase sm:text-xl">
+            <span className="font-serif text-base tracking-[0.22em] text-charcoal uppercase sm:text-lg xl:text-xl">
               Atelier Noir
             </span>
           </Link>
@@ -108,7 +108,7 @@ export function Header() {
           {/* Desktop Navigation */}
           <nav
             aria-label="Main navigation"
-            className="hidden items-center gap-6 xl:gap-8 lg:flex"
+            className="hidden items-center gap-4 lg:flex xl:gap-7"
           >
             {NAV_LINKS.map((link) => {
               const isActive =
@@ -118,7 +118,7 @@ export function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`editorial-link text-[12px] tracking-[0.14em] uppercase transition-colors ${
+                  className={`editorial-link whitespace-nowrap text-[11px] tracking-[0.13em] uppercase transition-colors ${
                     isActive
                       ? "font-medium text-walnut"
                       : "text-charcoal/85 hover:text-charcoal"

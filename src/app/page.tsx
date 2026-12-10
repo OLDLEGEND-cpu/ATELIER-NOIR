@@ -9,6 +9,7 @@ import { ProductCard } from "@/components/products/ProductCard";
 import { SafeImage } from "@/components/ui/SafeImage";
 import { NewsletterSection } from "@/components/forms/NewsletterSection";
 import { Reveal } from "@/components/ui/Reveal";
+import { EditorialHero } from "@/components/home/EditorialHero";
 import { EditorialLookbook } from "@/components/home/EditorialLookbook";
 import { MaterialAtelierSection } from "@/components/home/MaterialAtelierSection";
 
@@ -58,47 +59,8 @@ export default function HomePage() {
 
   return (
     <div className="animate-fade-in">
-      {/* 1. Editorial Hero Section */}
-      <section className="relative overflow-hidden bg-charcoal text-ivory">
-        <div className="absolute inset-0 overflow-hidden">
-          <SafeImage
-            src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=85"
-            alt="Minimalist architectural living room featuring travertine and warm oak furniture"
-            priority
-            className="animate-hero-drift h-full w-full object-cover opacity-65"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/35 to-charcoal/25" />
-        </div>
-
-        <div className="relative mx-auto flex min-h-[78vh] max-w-[1440px] flex-col justify-end px-4 py-16 sm:px-6 lg:min-h-[84vh] lg:px-10 lg:py-24">
-          <p className="text-[11px] tracking-[0.26em] text-stone uppercase">
-            Autumn / Winter Architectural Edition
-          </p>
-          <h1 className="mt-4 max-w-3xl font-serif text-4xl leading-[1.06] text-ivory sm:text-6xl lg:text-7xl">
-            Objects for considered living.
-          </h1>
-          <p className="mt-6 max-w-xl text-sm leading-relaxed text-stone/90 sm:text-base">
-            Hand-planed European oak, unfilled Roman travertine, and unbleached
-            Belgian linen. Furniture conceived as quiet architecture for the
-            modern residence.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Link
-              href="/shop"
-              className="inline-flex items-center gap-2.5 bg-ivory px-7 py-3.5 text-xs tracking-[0.2em] text-charcoal uppercase transition-colors hover:bg-bronze hover:text-ivory"
-            >
-              <span>Explore Catalogue</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-            <Link
-              href="/collections"
-              className="inline-flex items-center gap-2.5 border border-ivory/45 px-7 py-3.5 text-xs tracking-[0.2em] text-ivory uppercase transition-colors hover:border-ivory hover:bg-ivory/10"
-            >
-              <span>View Collections</span>
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* 1. Interactive Editorial Hero Section */}
+      <EditorialHero />
 
       {/* Architectural Craft Marquee */}
       <div className="overflow-hidden border-b border-stone bg-ivory-dark/70 py-3.5">

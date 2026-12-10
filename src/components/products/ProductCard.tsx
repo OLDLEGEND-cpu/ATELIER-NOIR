@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { Eye, Heart, ShoppingBag } from "lucide-react";
 import { Product } from "@/types";
@@ -21,8 +21,11 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
     openQuickView,
     isHydrated,
   } = useStore();
+  const [selectedFinish, setSelectedFinish] = useState(
+    product.finishes[0]?.name ?? "Standard"
+  );
+
   const saved = isHydrated && isInWishlist(product.id);
-  const defaultFinish = product.finishes[0]?.name ?? "Standard";
   const hasSecondImage = product.images.length > 1;
 
   return (
@@ -73,7 +76,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
         <div className="pointer-events-none absolute inset-x-3 bottom-3 z-10 flex translate-y-2 gap-2 opacity-0 transition-all duration-300 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 focus-within:pointer-events-auto focus-within:translate-y-0 focus-within:opacity-100">
           <button
             type="button"
-            onClick={() => addToCart(product, defaultFinish, 1)}
+            onClick={() => addToCart(product, selectedFinish, 1)}
             className="flex flex-1 items-center justify-center gap-1.5 bg-charcoal/95 px-3 py-2.5 text-[10px] tracking-[0.18em] text-ivory uppercase backdrop-blur-xs transition-colors hover:bg-walnut focus:outline-none focus-visible:ring-2 focus-visible:ring-ivory"
           >
             <ShoppingBag className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -113,21 +116,31 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
             {formatPrice(product.price)}
           </span>
 
-          {/* Finish Swatches */}
+          {/* Interactive Finish Swatches */}
           <div
             className="flex items-center gap-1.5"
-            aria-label={`Available finishes: ${product.finishes
-              .map((f) => f.name)
-              .join(", ")}`}
+            role="group"
+            aria-label={`Select finish for ${product.name}`}
           >
-            {product.finishes.map((finish) => (
-              <span
-                key={finish.name}
-                title={finish.name}
-                className="h-3 w-3 rounded-full border border-charcoal/20"
-                style={{ backgroundColor: finish.hex }}
-              />
-            ))}
+            {product.finishes.map((finish) => {
+              const active = selectedFinish === finish.name;
+              return (
+                <button
+                  key={finish.name}
+                  type="button"
+                  title={finish.name}
+                  onClick={() => setSelectedFinish(finish.name)}
+                  aria-label={`Select ${finish.name} finish`}
+                  aria-pressed={active}
+                  className={`h-3.5 w-3.5 rounded-full border transition-transform ${
+                    active
+                      ? "scale-110 border-charcoal ring-1 ring-charcoal ring-offset-1 ring-offset-ivory"
+                      : "border-charcoal/25 hover:scale-110"
+                  }`}
+                  style={{ backgroundColor: finish.hex }}
+                />
+              );
+            })}
           </div>
         </div>
       </div>

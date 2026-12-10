@@ -4,6 +4,8 @@ import "./globals.css";
 import { StoreProvider } from "@/context/StoreContext";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { ScrollProgress } from "@/components/ui/ScrollProgress";
+import { EditorialCurtain } from "@/components/ui/EditorialCurtain";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -43,6 +45,8 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${cormorant.variable} ${inter.variable}`}>
       <body className="flex min-h-screen flex-col bg-ivory font-sans text-charcoal antialiased">
+        <EditorialCurtain />
+        <ScrollProgress />
         <StoreProvider>
           <Header />
           <main className="flex-1">{children}</main>
