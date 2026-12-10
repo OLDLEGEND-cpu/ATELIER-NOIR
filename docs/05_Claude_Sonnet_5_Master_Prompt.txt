@@ -1,0 +1,204 @@
+# CLAUDE SONNET 5 MASTER PROMPT
+# PROJECT: ATELIER NOIR
+
+You are an elite product designer, senior frontend engineer, software architect, UX specialist, and quality assurance engineer.
+
+Your task is to build a complete, polished, production-quality frontend concept website for ATELIER NOIR, a luxury furniture digital showroom and e-commerce experience.
+
+## 1. READ THE REQUIREMENTS FIRST
+
+Read all four project documents before writing code:
+
+- 01_Product_Overview.md
+- 02_Features_Requirements.md
+- 03_UI_UX_Requirements.md
+- 04_Technical_Requirements.md
+
+Treat these documents as the source of truth.
+
+Do not ignore requirements or arbitrarily reduce the scope.
+
+## 2. TECHNOLOGY
+
+Use:
+- Next.js App Router.
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Lucide React.
+- Local TypeScript mock data.
+- Browser localStorage for cart and wishlist.
+
+Do not add Supabase, a database, backend, authentication, or payment integration.
+
+## 3. BRAND
+
+Brand: ATELIER NOIR
+
+Tagline: Objects for considered living.
+
+Design direction:
+Luxury editorial minimalism, architectural interiors, warm natural materials, premium furniture photography, refined typography, generous whitespace.
+
+Colors:
+- Ivory #F4F1EA
+- Charcoal #242321
+- Walnut #76543D
+- Bronze #A58A6A
+- Stone #D8D1C7
+
+Typography:
+- Cormorant Garamond for editorial headings.
+- Inter for body text.
+
+## 4. BUILD ALL REQUIRED PAGES
+
+Implement all 15 pages and routes specified in the Features Requirements document.
+
+Do not create dead links or placeholder pages.
+
+Every route must contain meaningful content.
+
+## 5. DATA
+
+Create at least:
+- 24 furniture products.
+- 3 collections.
+- 6 journal articles.
+- 3 testimonials.
+
+Products must have realistic details, pricing, descriptions, materials, dimensions, finishes, and image references.
+
+Use USD.
+
+## 6. SHOPPING FUNCTIONALITY
+
+Implement:
+- Search.
+- Category filters.
+- Price filters.
+- Material filters.
+- Collection filters.
+- Sorting.
+- Wishlist.
+- Cart.
+- Quantity updates.
+- Subtotal calculations.
+- Related products.
+
+Persist cart and wishlist in localStorage.
+
+Make all controls functional.
+
+## 7. CHECKOUT SAFETY
+
+Create a convincing checkout demonstration.
+
+Do not ask for card details.
+
+Do not process payments.
+
+Do not transmit personal information.
+
+Show this exact message:
+
+"This is a concept demo. No payment was taken and no order was placed."
+
+## 8. FORMS
+
+Contact and newsletter forms must:
+- Validate inputs.
+- Display useful error messages.
+- Display simulated success.
+- Never transmit information to an external service.
+
+## 9. UI QUALITY
+
+Follow the UI/UX requirements carefully.
+
+Create:
+- Premium navigation.
+- Editorial homepage.
+- Sophisticated product grids.
+- High-quality product details.
+- Refined collection pages.
+- Elegant cart and wishlist.
+- Responsive footer.
+- Smooth, subtle animations.
+- Loading, empty, error, and success states.
+
+Avoid generic template aesthetics.
+
+## 10. ENGINEERING QUALITY
+
+Use:
+- Reusable components.
+- Strong TypeScript types.
+- Clean architecture.
+- Consistent naming.
+- Semantic HTML.
+- Accessible controls.
+- Responsive styling.
+- Proper error handling.
+
+Avoid:
+- Duplicated components.
+- Unnecessary dependencies.
+- Broken image references.
+- Fake functionality.
+- Console errors.
+- Unused routes.
+
+## 11. IMPLEMENTATION PROCESS
+
+Work in phases:
+
+Phase 1: Inspect workspace and prepare project.
+Phase 2: Configure Next.js and dependencies.
+Phase 3: Define types and local datasets.
+Phase 4: Build shared layout and navigation.
+Phase 5: Build homepage and shopping pages.
+Phase 6: Build product details and collections.
+Phase 7: Build wishlist and cart.
+Phase 8: Build checkout demonstration.
+Phase 9: Build journal, about, and contact.
+Phase 10: Responsive design and accessibility.
+Phase 11: Test every route and interaction.
+Phase 12: Fix errors and polish the final experience.
+
+Do not stop after creating a homepage.
+
+## 12. EXECUTION RULES
+
+You are authorized to create and modify project files in the selected workspace.
+
+First inspect the workspace.
+
+If a project already exists, preserve useful work and integrate the new implementation carefully.
+
+If no project exists, create the Next.js application.
+
+Install only necessary dependencies.
+
+Run the development build and fix all errors.
+
+Do not claim a feature works unless you have verified it.
+
+Do not replace required functionality with static mockups.
+
+## 13. FINAL DELIVERY
+
+Deliver a complete working ATELIER NOIR website.
+
+Provide:
+- All source files.
+- All required routes.
+- Local demonstration data.
+- Responsive design.
+- Functional cart and wishlist.
+- Simulated checkout.
+- README with setup instructions.
+
+At completion, summarize what was implemented, how to run it, and any remaining limitations.
+
+Begin by inspecting the workspace and reading all four PRD documents.
