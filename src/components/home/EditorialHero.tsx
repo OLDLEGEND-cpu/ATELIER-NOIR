@@ -10,6 +10,7 @@ interface HeroSlide {
   label: string;
   eyebrow: string;
   headline: string;
+  typedLine: string;
   description: string;
   ctaLabel: string;
   ctaHref: string;
@@ -23,8 +24,9 @@ const SLIDES: HeroSlide[] = [
     label: "Living",
     eyebrow: "Autumn / Winter Architectural Edition",
     headline: "Objects for considered living.",
+    typedLine: "Hand-planed oak · Roman travertine · Belgian linen",
     description:
-      "Hand-planed European oak, unfilled Roman travertine, and unbleached Belgian linen. Furniture conceived as quiet architecture for the modern residence.",
+      "Furniture conceived as quiet architecture for the modern residence—crafted in small studio runs to gather patina over decades.",
     ctaLabel: "Explore Catalogue",
     ctaHref: "/shop",
     image:
@@ -36,8 +38,9 @@ const SLIDES: HeroSlide[] = [
     label: "Dining",
     eyebrow: "Monolith Collection · Tivoli & Milan",
     headline: "Monumental forms for gathering.",
+    typedLine: "Wide-plank white oak · Wedged mortise-and-tenon joinery",
     description:
-      "Wide-plank kiln-dried white oak tables and steam-bent walnut seating joined with traditional wedged tenons built to endure generations.",
+      "Architectural dining tables and steam-bent walnut seating designed to anchor decades of hospitality and unhurried conversation.",
     ctaLabel: "View Dining",
     ctaHref: "/dining",
     image:
@@ -49,8 +52,9 @@ const SLIDES: HeroSlide[] = [
     label: "Workspace",
     eyebrow: "Atelier Line · Private Study",
     headline: "Quiet precision for focused work.",
+    typedLine: "American black walnut · Full-grain saddle leather · Alabaster",
     description:
-      "American black walnut writing desks with flush saddle-leather blotters, concealed cable routing, and diffused Spanish alabaster lighting.",
+      "Studio writing desks with flush leather blotters, concealed cable routing, and diffused Spanish alabaster illumination.",
     ctaLabel: "Explore Workspace",
     ctaHref: "/workspace",
     image:
@@ -59,19 +63,40 @@ const SLIDES: HeroSlide[] = [
   },
 ];
 
+const SLIDE_DURATION_MS = 7000;
+
 export function EditorialHero() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [typedCount, setTypedCount] = useState(0);
+
+  const current = SLIDES[activeIndex];
 
   useEffect(() => {
     if (paused) return;
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % SLIDES.length);
-    }, 7000);
+    }, SLIDE_DURATION_MS);
     return () => clearInterval(timer);
   }, [paused]);
 
-  const current = SLIDES[activeIndex];
+  useEffect(() => {
+    setTypedCount(0);
+    const target = current.typedLine;
+    let count = 0;
+
+    const interval = setInterval(() => {
+      count += 1;
+      setTypedCount(count);
+      if (count >= target.length) {
+        clearInterval(interval);
+      }
+    }, 28);
+
+    return () => clearInterval(interval);
+  }, [activeIndex, current.typedLine]);
+
+  const words = current.headline.split(" ");
 
   return (
     <section
@@ -96,22 +121,51 @@ export function EditorialHero() {
             />
           </div>
         ))}
-        <div className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/35 to-charcoal/25" />
+        <div className="absolute inset-0 bg-gradient-to-t from-charcoal/92 via-charcoal/40 to-charcoal/25" />
       </div>
 
       {/* Foreground Editorial Copy */}
-      <div className="relative mx-auto flex min-h-[78vh] max-w-[1440px] flex-col justify-end px-4 py-14 sm:px-6 lg:min-h-[84vh] lg:px-10 lg:py-20">
-        <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
+      <div className="relative mx-auto flex min-h-[72vh] max-w-[1440px] flex-col justify-end px-4 py-12 sm:min-h-[78vh] sm:px-6 lg:min-h-[84vh] lg:px-10 lg:py-20">
+        <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-8">
             <p className="text-[11px] tracking-[0.26em] text-bronze uppercase">
               {current.eyebrow}
             </p>
-            <h1 className="mt-4 max-w-3xl font-serif text-4xl leading-[1.06] text-ivory sm:text-6xl lg:text-7xl">
-              {current.headline}
+
+            {/* Word-by-word masked writing reveal on Headline */}
+            <h1
+              key={`headline-${activeIndex}`}
+              className="mt-4 max-w-3xl font-serif text-4xl leading-[1.06] text-ivory sm:text-6xl lg:text-7xl"
+            >
+              {words.map((word, idx) => (
+                <span
+                  key={`${word}-${idx}`}
+                  className="inline-block overflow-hidden align-bottom"
+                >
+                  <span
+                    style={{ animationDelay: `${idx * 75}ms` }}
+                    className="animate-word-rise inline-block opacity-0"
+                  >
+                    {word}
+                    {idx < words.length - 1 ? "\u00A0" : ""}
+                  </span>
+                </span>
+              ))}
             </h1>
-            <p className="mt-6 max-w-xl text-sm leading-relaxed text-stone/90 sm:text-base">
+
+            {/* Live Typewriter Subtitle */}
+            <div className="mt-5 flex min-h-[24px] items-center gap-2 font-mono text-xs tracking-[0.12em] text-bronze sm:text-sm">
+              <span>{current.typedLine.slice(0, typedCount)}</span>
+              <span
+                aria-hidden="true"
+                className="inline-block h-4 w-[1.5px] animate-pulse bg-bronze"
+              />
+            </div>
+
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-stone/90 sm:text-base">
               {current.description}
             </p>
+
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
                 href={current.ctaHref}
@@ -129,8 +183,8 @@ export function EditorialHero() {
             </div>
           </div>
 
-          {/* Chapter Switcher */}
-          <div className="flex flex-row gap-4 lg:col-span-4 lg:justify-end">
+          {/* Chapter Switcher with Live Progress Line */}
+          <div className="flex flex-row gap-3 sm:gap-4 lg:col-span-4 lg:justify-end">
             {SLIDES.map((slide, idx) => {
               const isActive = idx === activeIndex;
               return (
@@ -139,12 +193,21 @@ export function EditorialHero() {
                   type="button"
                   onClick={() => setActiveIndex(idx)}
                   aria-pressed={isActive}
-                  className={`group flex flex-1 flex-col items-start border-t pt-3 text-left transition-all lg:flex-initial lg:min-w-[92px] ${
+                  className={`group relative flex flex-1 flex-col items-start border-t border-ivory/25 pt-3 text-left transition-all lg:flex-initial lg:min-w-[96px] ${
                     isActive
-                      ? "border-bronze text-ivory"
-                      : "border-ivory/25 text-stone/60 hover:border-ivory/60 hover:text-ivory"
+                      ? "text-ivory"
+                      : "text-stone/60 hover:border-ivory/60 hover:text-ivory"
                   }`}
                 >
+                  {isActive && !paused && (
+                    <span
+                      key={`bar-${activeIndex}`}
+                      className="animate-chapter-progress absolute left-0 top-0 h-[2px] bg-bronze"
+                    />
+                  )}
+                  {isActive && paused && (
+                    <span className="absolute left-0 top-0 h-[2px] w-full bg-bronze" />
+                  )}
                   <span className="text-[10px] tracking-[0.2em] uppercase">
                     {slide.num}
                   </span>

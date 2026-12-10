@@ -7,6 +7,8 @@ import { TESTIMONIALS } from "@/data/testimonials";
 import { SafeImage } from "@/components/ui/SafeImage";
 import { NewsletterSection } from "@/components/forms/NewsletterSection";
 import { Reveal } from "@/components/ui/Reveal";
+import { WritingText } from "@/components/ui/WritingText";
+import { AnimatedStat } from "@/components/ui/AnimatedStat";
 import { EditorialHero } from "@/components/home/EditorialHero";
 import { EditorialLookbook } from "@/components/home/EditorialLookbook";
 import { FeaturedShowcase } from "@/components/home/FeaturedShowcase";
@@ -82,10 +84,11 @@ export default function HomePage() {
               </p>
             </div>
             <div className="lg:col-span-8">
-              <h2 className="font-serif text-3xl leading-[1.2] text-charcoal sm:text-4xl lg:text-5xl">
-                We craft fewer pieces, built to gather patina rather than age
-                out of fashion.
-              </h2>
+              <WritingText
+                text="We craft fewer pieces, built to gather patina rather than age out of fashion."
+                className="font-serif text-3xl leading-[1.2] text-charcoal sm:text-4xl lg:text-5xl"
+                staggerMs={40}
+              />
               <p className="mt-6 max-w-2xl text-base leading-relaxed text-charcoal/75">
                 Every ATELIER NOIR silhouette begins with raw material honesty:
                 kiln-dried American walnut, solid white oak joined with wedged
@@ -244,9 +247,11 @@ export default function HomePage() {
               <p className="text-[11px] tracking-[0.22em] text-bronze uppercase">
                 Craftsmanship &amp; Provenance
               </p>
-              <h2 className="mt-3 font-serif text-3xl leading-tight text-ivory sm:text-4xl lg:text-5xl">
-                Honest materials, shaped by hand.
-              </h2>
+              <WritingText
+                text="Honest materials, shaped by hand."
+                className="mt-3 font-serif text-3xl leading-tight text-ivory sm:text-4xl lg:text-5xl"
+                staggerMs={65}
+              />
               <p className="mt-5 max-w-lg text-sm leading-relaxed text-stone/80 sm:text-base">
                 We partner with family-owned timber mills, Italian stone
                 quarries, and Belgian linen weavers. Every mortise-and-tenon
@@ -254,14 +259,7 @@ export default function HomePage() {
                 structural permanence across generations.
               </p>
               <div className="mt-8 grid grid-cols-3 gap-6 border-t border-ivory/15 pt-8">
-                <div>
-                  <p className="font-serif text-2xl text-ivory sm:text-3xl">
-                    100%
-                  </p>
-                  <p className="mt-1 text-[11px] tracking-[0.14em] text-stone/70 uppercase">
-                    Solid Hardwood
-                  </p>
-                </div>
+                <AnimatedStat target={100} suffix="%" label="Solid Hardwood" />
                 <div>
                   <p className="font-serif text-2xl text-ivory sm:text-3xl">
                     FSC
@@ -270,14 +268,11 @@ export default function HomePage() {
                     Certified Timber
                   </p>
                 </div>
-                <div>
-                  <p className="font-serif text-2xl text-ivory sm:text-3xl">
-                    25 Yr
-                  </p>
-                  <p className="mt-1 text-[11px] tracking-[0.14em] text-stone/70 uppercase">
-                    Joinery Warranty
-                  </p>
-                </div>
+                <AnimatedStat
+                  target={25}
+                  suffix=" Yr"
+                  label="Joinery Warranty"
+                />
               </div>
             </div>
           </div>

@@ -116,8 +116,36 @@
   }
 }
 
+@keyframes wordRise {
+  from {
+    transform: translateY(110%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes chapterProgress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
 .animate-fade-in {
   animation: fadeIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-word-rise {
+  animation: wordRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-chapter-progress {
+  animation: chapterProgress 7s linear forwards;
 }
 
 .animate-hero-drift {
